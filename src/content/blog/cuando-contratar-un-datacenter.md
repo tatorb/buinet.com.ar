@@ -13,7 +13,7 @@ En la era digital, el manejo eficiente y seguro de los datos es esencial para cu
 
 ##### 1. Tu empresa está creciendo rápidamente y necesitas más capacidad
 
-Si tu empresa ha experimentado un crecimiento constante y prevés que esta tendencia continúe, es probable que los sistemas internos ya no sean suficientes para manejar la carga de trabajo. Nuestras **salas de racks de alto rendimiento** están diseñadas para ofrecer flexibilidad y expandirse junto con las necesidades de tu negocio, permitiéndote alojar una gran cantidad de equipos sin preocuparte por el espacio o la capacidad.
+Si tu empresa ha experimentado un crecimiento constante y prevés que esta tendencia continúe, es probable que los sistemas internos ya no sean suficientes para manejar la carga de trabajo. Nuestras **salas de racks de alto rendimiento** están diseñadas para ofrecer flexibilidad y expandirse junto con las necesidades de tu negocio, permitiéndote alojar una gran cantidad de equipos sin preocuparte por el espacio o la capacidad. Es el [housing de servidores en Córdoba](https://capitalinasdc.com/soluciones/colocation) del Datacenter Capitalinas, y si preferís no comprar el equipamiento, el [alquiler de servidores dedicados](https://capitalinasdc.com/soluciones/bare-metal).
 
 ##### 2. Requieres una mayor seguridad para tus datos
 

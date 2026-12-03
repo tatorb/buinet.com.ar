@@ -45,7 +45,7 @@ Muchas compañías en Córdoba aún dependen de servidores on-premise o alojan s
 
 - Falta de continuidad operativa ante cortes eléctricos o incidentes inesperados
 
-Al optar por el Datacenter Capitalinas, las empresas pueden reducir estos riesgos y aprovechar una infraestructura diseñada para soportar las cargas de trabajo más exigentes, con servicios de housing, servidores dedicados y conectividad de alto rendimiento.
+Al optar por el Datacenter Capitalinas, las empresas pueden reducir estos riesgos y aprovechar una infraestructura diseñada para soportar las cargas de trabajo más exigentes, con servicios de [housing de servidores en Córdoba](https://capitalinasdc.com/soluciones/colocation), [alquiler de servidores dedicados](https://capitalinasdc.com/soluciones/bare-metal) y conectividad de alto rendimiento.
 
 #### Casos de Uso: Cómo las Empresas Pueden Beneficiarse del Edge Computing y un Datacenter Local
 
