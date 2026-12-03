@@ -378,11 +378,13 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
      íconos SVG (44px) para que todas las tarjetas se vean parejas. */
   .card__icon { min-height: 44px; align-items: center; }
   /* Fotos de los equipos en las cards de servicios. Las imágenes vienen a
-     320×200 (8:5) para pantallas retina y se muestran a la mitad y media.
-     object-fit: contain respeta la proporción: nunca deforma ni recorta, y
-     todas ocupan la misma caja, así los títulos quedan a la misma altura en
-     las seis cards. */
-  .svc-img { width: 128px; height: 80px; object-fit: contain; display: block; }
+     320×200 (8:5) para pantallas retina y se muestran a 102,4 × 64, un 20%
+     menos que los 128 × 80 del primer intento, donde quedaban muy grandes
+     contra el texto de la card. Sigue siendo 8:5: la proporción no cambia.
+     object-fit: contain respeta la proporción de cada foto: nunca deforma ni
+     recorta, y todas ocupan la misma caja, así los títulos quedan a la misma
+     altura en las seis cards. */
+  .svc-img { width: 102.4px; height: 64px; object-fit: contain; display: block; }
   .card__img-top { width: auto; height: 44px; object-fit: contain; margin-bottom: 1rem; }
 
   /* CASO DE ÉXITO */

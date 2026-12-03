@@ -13,11 +13,16 @@ export interface Servicio {
   // resto del sitio sigue usando `icono`. Los nombres de archivo no siguen al
   // slug, así que cada uno va escrito acá y no se arma por convención.
   imagen?: string;
+  // Miniatura cuadrada de 144×144 para el desplegable "Servicios y Productos".
+  // Va aparte de `imagen` porque es otro recorte: cuadrado y más chico, no el
+  // 8:5 de la card. Mismo criterio con los nombres, van escritos uno por uno.
+  miniatura?: string;
 }
 
 export const servicios: Servicio[] = [
   {
     slug: 'video-inteligente',
+    miniatura: '/img/menu/menu-video-inteligente.webp',
     imagen: '/img/servicios/servicio-video-inteligente.webp',
     titulo: 'Video inteligente',
     href: '/video-inteligente/',
@@ -28,6 +33,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'videovigilancia',
+    miniatura: '/img/menu/menu-videovigilancia.webp',
     titulo: 'Videovigilancia',
     href: '/videovigilancia/',
     icono: 'camera',
@@ -37,6 +43,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'control-de-accesos',
+    miniatura: '/img/menu/menu-control-accesos.webp',
     imagen: '/img/servicios/servicio-control-accesos.webp',
     titulo: 'Control de Accesos',
     href: '/control-de-accesos/',
@@ -47,6 +54,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'data-center',
+    miniatura: '/img/menu/menu-datacenter.webp',
     imagen: '/img/servicios/servicio-datacenter.webp',
     titulo: 'Datacenter Capitalinas',
     href: '/data-center/',
@@ -57,6 +65,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'infraestructura-de-red',
+    miniatura: '/img/menu/menu-infraestructura-red.webp',
     imagen: '/img/servicios/servicio-infraestructura-red.webp',
     titulo: 'Infraestructura de Red',
     href: '/infraestructura-de-red/',
@@ -69,6 +78,7 @@ export const servicios: Servicio[] = [
     // Va pegado a Infraestructura de Red: son la misma capa, el cableado
     // físico y los activos que corren encima.
     slug: 'cableado-estructurado',
+    miniatura: '/img/menu/menu-cableado-estructurado.webp',
     imagen: '/img/servicios/servicio-cableado-estructurado.webp',
     titulo: 'Cableado Estructurado',
     href: '/cableado-estructurado/',
@@ -79,6 +89,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'audio-ip',
+    miniatura: '/img/menu/menu-audio-ip.webp',
     imagen: '/img/servicios/servicio-audio-ip.webp',
     titulo: 'Audio IP',
     href: '/audio-ip/',

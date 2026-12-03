@@ -27,9 +27,26 @@ const servicioActivo = servicios.some((s) => isActive(s.href));
             Servicios y Productos
             <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
+          <!-- Cada ítem lleva la miniatura del equipo a la izquierda. Van sin
+               texto alternativo y marcadas como decorativas: el nombre del
+               servicio está al lado y repetirlo haría que un lector de
+               pantalla lo lea dos veces. Un servicio sin miniatura muestra
+               solo el texto, sin romper la alineación. -->
           <ul class="drop">
-            {servicios.map((s) => <li><a href={withBase(s.href)}>{s.titulo}</a></li>)}
-            <li><a href={withBase('/camscope/')}>CamScope</a></li>
+            {servicios.map((s) => (
+              <li>
+                <a href={withBase(s.href)}>
+                  {s.miniatura && <img class="drop__img" src={s.miniatura} alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async" />}
+                  <span>{s.titulo}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={withBase('/camscope/')}>
+                <img class="drop__img" src="/img/menu/menu-camscope.webp" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async" />
+                <span>CamScope</span>
+              </a>
+            </li>
           </ul>
         </li>
         <li><a href={withBase('/sobre-nosotros/')} class={isActive('/sobre-nosotros/') ? 'is-active' : undefined}>Sobre Nosotros</a></li>
@@ -61,8 +78,14 @@ const servicioActivo = servicios.some((s) => isActive(s.href));
     opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.18s ease;
   }
   .has-drop:hover .drop, .has-drop:focus-within .drop { opacity: 1; visibility: visible; transform: translateY(0); }
-  .drop a { display: block; padding: 0.6rem 0.9rem; border-radius: 8px; font-size: 0.96rem; }
+  /* Con miniatura el ítem pasa a ser una fila: imagen a la izquierda, nombre
+     al lado. El ancho mínimo sube para que ningún nombre se parta en dos
+     renglones ahora que la imagen ocupa su parte. */
+  .drop { min-width: 290px; }
+  .drop a { display: flex; align-items: center; gap: 14px; padding: 0.45rem 0.7rem; border-radius: 8px; font-size: 0.96rem; }
   .drop a:hover { background: var(--teal-tint); color: var(--teal); }
+  /* flex: none evita que la imagen se achique cuando el nombre es largo. */
+  .drop__img { width: 48px; height: 48px; object-fit: contain; flex: none; display: block; }
 
   /* Mobile */
   .nav-toggle, .nav-toggle__btn { display: none; }
