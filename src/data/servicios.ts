@@ -8,11 +8,17 @@ export interface Servicio {
   resumen: string;
   icono: string; // clave de ícono (ver Icon.astro)
   hero: string;  // foto de fondo del hero (servida desde /wp-content/uploads del server)
+  // Foto del equipo para la card de la home, sobre fondo transparente y
+  // recortada a 320×200 (8:5). Reemplaza al ícono en ese lugar nada más: el
+  // resto del sitio sigue usando `icono`. Los nombres de archivo no siguen al
+  // slug, así que cada uno va escrito acá y no se arma por convención.
+  imagen?: string;
 }
 
 export const servicios: Servicio[] = [
   {
     slug: 'video-inteligente',
+    imagen: '/img/servicios/servicio-video-inteligente.webp',
     titulo: 'Video inteligente',
     href: '/video-inteligente/',
     icono: 'camera',
@@ -31,6 +37,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'control-de-accesos',
+    imagen: '/img/servicios/servicio-control-accesos.webp',
     titulo: 'Control de Accesos',
     href: '/control-de-accesos/',
     icono: 'lock',
@@ -40,6 +47,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'data-center',
+    imagen: '/img/servicios/servicio-datacenter.webp',
     titulo: 'Datacenter Capitalinas',
     href: '/data-center/',
     icono: 'server',
@@ -49,6 +57,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'infraestructura-de-red',
+    imagen: '/img/servicios/servicio-infraestructura-red.webp',
     titulo: 'Infraestructura de Red',
     href: '/infraestructura-de-red/',
     icono: 'network',
@@ -60,6 +69,7 @@ export const servicios: Servicio[] = [
     // Va pegado a Infraestructura de Red: son la misma capa, el cableado
     // físico y los activos que corren encima.
     slug: 'cableado-estructurado',
+    imagen: '/img/servicios/servicio-cableado-estructurado.webp',
     titulo: 'Cableado Estructurado',
     href: '/cableado-estructurado/',
     icono: 'network',
@@ -69,6 +79,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'audio-ip',
+    imagen: '/img/servicios/servicio-audio-ip.webp',
     titulo: 'Audio IP',
     href: '/audio-ip/',
     icono: 'speaker',
