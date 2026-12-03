@@ -100,6 +100,8 @@ Servicio principal:**
 
 [Visitá la sección Datacenter en nuestro sitio web.](/data-center/)
 
+Si ya tenés tus equipos, mirá el [housing de servidores en Córdoba](https://capitalinasdc.com/soluciones/colocation). Si todavía no, el [alquiler de servidores dedicados](https://capitalinasdc.com/soluciones/bare-metal).
+
 ### Ubicación estratégica:
 
 El Datacenter Capitalinas ofrece una solución local y confiable para empresas que buscan eficiencia sin depender de infraestructuras lejanas y con costos predecibles.
