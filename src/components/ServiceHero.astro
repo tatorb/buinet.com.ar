@@ -17,10 +17,16 @@
 // bullets, botones) entra por el slot, que es lo que permite que páginas con
 // contenidos distintos compartan el mismo hero.
 import Icon from './Icon.astro';
+import { servicios } from '../data/servicios';
 
 interface Props {
   /** Clave de ícono (ver Icon.astro). Va en la pastilla de arriba. */
   icono: string;
+  /** Slug del servicio. Con él la pastilla muestra la foto del equipo en
+   *  lugar del ícono de línea. Sale de servicios.ts, así que la foto es la
+   *  misma que la del menú. Sin slug, o si ese servicio no tiene foto,
+   *  sigue mostrando el ícono. */
+  slug?: string;
   /** Línea breve sobre el título. Por defecto, la del resto del sitio. */
   eyebrow?: string;
   titulo: string;
@@ -30,13 +36,18 @@ interface Props {
   imagen?: string;
 }
 
-const { icono, eyebrow = 'Servicios y productos', titulo, lead, imagen } = Astro.props;
+const { icono, slug, eyebrow = 'Servicios y productos', titulo, lead, imagen } = Astro.props;
+const foto = slug ? servicios.find((s) => s.slug === slug)?.miniatura : undefined;
 ---
 <section class="svch" data-sin-foto={imagen ? undefined : ''}>
   {imagen && <div class="svch__foto" style={`background-image:url("${imagen}")`} aria-hidden="true" />}
   <div class="svch__panel">
     <div class="svch__texto">
-      <span class="hero-badge"><Icon name={icono} size={26} /></span>
+      <span class:list={["hero-badge", foto && "hero-badge--foto"]}>
+        {foto
+          ? <img class="hero-badge__img" src={foto} alt="" aria-hidden="true" width="40" height="40" />
+          : <Icon name={icono} size={26} />}
+      </span>
       <p class="eyebrow svch__eyebrow">{eyebrow}</p>
       <h1>{titulo}</h1>
       {lead && <p class="lead svch__lead">{lead}</p>}
@@ -91,6 +102,12 @@ const { icono, eyebrow = 'Servicios y productos', titulo, lead, imagen } = Astro
     margin-left: auto;
     padding: clamp(2.6rem, 6vw, 4.6rem) clamp(1.6rem, 3vw, 2.8rem) clamp(2.6rem, 6vw, 4.6rem) 1.5rem;
   }
+  /* Con foto la pastilla va en claro. Los equipos son en su mayoría negros
+     (el lector de accesos, el rack, el switch) y sobre el vidrio oscuro del
+     hero se perdían. En blanco se leen los siete, igual que en las cards y
+     en el menú. Sin foto, la pastilla sigue siendo la de vidrio. */
+  .hero-badge--foto { background: #fff; border-color: rgba(255,255,255,0.9); }
+  .hero-badge__img { width: 40px; height: 40px; object-fit: contain; display: block; }
   .svch h1 { color: #fff; margin-bottom: 1.2rem; }
   .svch__eyebrow { color: #bfe0dd; }
   .svch__lead { color: rgba(255, 255, 255, 0.92); margin-bottom: 0.9rem; }

@@ -18,7 +18,7 @@ const heroImg = servicios.find((s) => s.slug === slug)?.hero;
 
 ---
 <BaseLayout title={title} description={description ?? resumen}>
-  <ServiceHero icono={icono} titulo={title} lead={resumen} imagen={heroImg} />
+  <ServiceHero icono={icono} slug={slug} titulo={title} lead={resumen} imagen={heroImg} />
 
   <section class="section">
     <div class="container svc-body">
