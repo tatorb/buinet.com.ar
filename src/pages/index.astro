@@ -108,7 +108,10 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
           d.setAttribute('aria-selected', k === i ? 'true' : 'false');
         });
       }
-      function arrancar() { if (!quieto && !timer) timer = setInterval(function () { ir(i + 1); }, 7000); }
+      // 12 s, no 7: la animación del hero dura 11 s y antes la diapositiva
+      // cambiaba antes de que el loop terminara, así que nunca se veía el
+      // cierre. Con 12 entra completo y sobra un segundo.
+      function arrancar() { if (!quieto && !timer) timer = setInterval(function () { ir(i + 1); }, 12000); }
       function parar() { if (timer) { clearInterval(timer); timer = null; } }
 
       dots.forEach(function (d, k) {
