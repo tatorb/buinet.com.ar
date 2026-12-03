@@ -17,11 +17,18 @@ export interface Servicio {
   // Va aparte de `imagen` porque es otro recorte: cuadrado y más chico, no el
   // 8:5 de la card. Mismo criterio con los nombres, van escritos uno por uno.
   miniatura?: string;
+  // Cuánto achicar el dibujo dentro de su caja en la card de la home, cuando
+  // la foto ocupa más lienzo que las demás y por eso se percibe más grande.
+  // Video inteligente llena el 86% de su lienzo y Audio IP el 90%, contra el
+  // 30% a 47% del resto. La caja no cambia, así que los títulos de las seis
+  // cards siguen alineados: lo que se achica es el dibujo. Sin valor, 1.
+  escalaImagen?: number;
 }
 
 export const servicios: Servicio[] = [
   {
     slug: 'video-inteligente',
+    escalaImagen: 0.8,
     miniatura: '/img/menu/menu-video-inteligente.webp',
     imagen: '/img/servicios/servicio-video-inteligente.webp',
     titulo: 'Video inteligente',
@@ -89,6 +96,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'audio-ip',
+    escalaImagen: 0.8,
     miniatura: '/img/menu/menu-audio-ip.webp',
     imagen: '/img/servicios/servicio-audio-ip.webp',
     titulo: 'Audio IP',

@@ -152,7 +152,7 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
           <a class="card card--link" href={withBase(s.href)}>
             <span class="card__icon">
               {s.imagen
-                ? <img class="svc-img" src={s.imagen} alt="" aria-hidden="true" width="128" height="80" loading="lazy" decoding="async" />
+                ? <img class="svc-img" src={s.imagen} alt="" aria-hidden="true" width="128" height="80" loading="lazy" decoding="async" style={s.escalaImagen ? `transform: scale(${s.escalaImagen})` : undefined} />
                 : <Icon name={s.icono} size={44} />}
             </span>
             <h3>{s.titulo}</h3>
