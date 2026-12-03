@@ -81,11 +81,13 @@ const servicioActivo = servicios.some((s) => isActive(s.href));
   /* Con miniatura el ítem pasa a ser una fila: imagen a la izquierda, nombre
      al lado. El ancho mínimo sube para que ningún nombre se parta en dos
      renglones ahora que la imagen ocupa su parte. */
-  .drop { min-width: 290px; }
+  .drop { min-width: 278px; }
   .drop a { display: flex; align-items: center; gap: 14px; padding: 0.45rem 0.7rem; border-radius: 8px; font-size: 0.96rem; }
   .drop a:hover { background: var(--teal-tint); color: var(--teal); }
-  /* flex: none evita que la imagen se achique cuando el nombre es largo. */
-  .drop__img { width: 48px; height: 48px; object-fit: contain; flex: none; display: block; }
+  /* 36px, un 25% menos que los 48 del primer intento, donde quedaban grandes
+     contra el texto. El ancho mínimo del menú baja los mismos 12px.
+     flex: none evita que la imagen se achique cuando el nombre es largo. */
+  .drop__img { width: 36px; height: 36px; object-fit: contain; flex: none; display: block; }
 
   /* Mobile */
   .nav-toggle, .nav-toggle__btn { display: none; }
