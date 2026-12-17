@@ -84,8 +84,14 @@
 
     // Enlace interno que termina en /contacto/. Se usa la ruta ya resuelta por
     // el navegador, así da igual si el href era relativo o absoluto.
+    //
+    // También cuenta el ancla a la sección de contacto de la misma página.
+    // Algunas páginas de servicio no mandan a /contacto/: tienen el formulario
+    // abajo y el botón del encabezado baja hasta ahí. Sin esto, el botón
+    // principal de esas páginas no se medía.
     function vaAContacto(a) {
       if (a.host && a.host !== window.location.host) return false;
+      if ((a.getAttribute('href') || '') === '#contacto') return true;
       return /\/contacto\/?$/.test(a.pathname || '');
     }
 
