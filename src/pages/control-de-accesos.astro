@@ -1,21 +1,334 @@
 ---
-import ServiceLayout from '../layouts/ServiceLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import { site } from '../site.config';
+import { withBase } from '../utils/url';
 import { servicios } from '../data/servicios';
-const s = servicios.find((x) => x.slug === 'control-de-accesos')!;
+
+// La foto del hero sale de servicios.ts, igual que en el resto de las páginas
+// de servicio que no la declaran a mano.
+const HERO = servicios.find((s) => s.slug === 'control-de-accesos')?.hero;
+
+// ============================================================================
+// Contenido. Todo el texto viene aprobado por el cliente y va tal cual.
+// ============================================================================
+
+const incluye = [
+  ['Acceso de personas.', 'Tarjetas, biometría, el celular o la tecnología que necesite cada acceso, en puertas, molinetes y sectores restringidos. No nos atamos a una sola opción.'],
+  ['Acceso de vehículos.', 'Lectura de patentes para abrir barreras y portones sin intervención de nadie.'],
+  ['Intercomunicadores IP.', 'Ver quién está en la puerta, hablar con esa persona y abrir desde el puesto, sin moverse.'],
+  ['Permisos por persona, horario y zona.', 'Cada uno entra donde tiene que entrar y en el horario que corresponde.'],
+  ['Registro de cada ingreso y egreso.', 'Un historial que se consulta en minutos, no una planilla en papel.'],
+  ['Gestión centralizada.', 'Accesos, cámaras y audio administrados desde CamScope, nuestra plataforma propia.'],
+];
+
+// Las cards con href se renderizan como enlace y muestran "Leer más".
+// Las que no lo tienen quedan como tarjeta simple, sin nada que clickear.
+const paraQuien = [
+  {
+    titulo: 'Plantas industriales y depósitos.',
+    texto: 'Sectores con distinto nivel de riesgo, turnos rotativos y contratistas que entran y salen. Cada uno accede solo a su zona y en su horario.',
+  },
+  {
+    titulo: 'Logística y playas de camiones.',
+    texto: 'La lectura de patentes registra cada ingreso y egreso de vehículos y abre la barrera sola a los habilitados.',
+    href: '/lpr-logistica-vehicular-planta/',
+    enlace: 'LPR en logística y plantas',
+  },
+  {
+    titulo: 'Edificios corporativos y complejos de oficinas.',
+    texto: 'Muchas empresas en un mismo edificio, cada una con sus permisos, y un registro común para la administración.',
+    href: '/presentacion-de-caso-de-exito-distrito-capitalinas/',
+    enlace: 'Caso Distrito Capitalinas',
+  },
+  {
+    titulo: 'Edificios, barrios y consorcios.',
+    texto: 'Ingreso de residentes y visitas por credencial, intercomunicador o patente, sin depender de una persona en la puerta todo el día.',
+    href: '/lpr-control-acceso-vehicular/',
+    enlace: 'Control de acceso vehicular con lectura de patentes',
+  },
+  {
+    titulo: 'Comercios y empresas con varias sedes.',
+    texto: 'Permisos y registros de todas las sedes, administrados desde un solo lugar.',
+  },
+];
+
+const porNecesidad = [
+  {
+    titulo: 'Saber quién entró, por dónde y cuándo.',
+    texto: 'Cada ingreso queda registrado y asociado a la credencial y a la imagen de la cámara.',
+  },
+  {
+    titulo: 'Controlar el ingreso de vehículos y camiones.',
+    texto: 'La patente funciona como credencial.',
+    href: '/lpr-control-acceso-vehicular/',
+    enlace: 'Qué es LPR y cómo se usa en el control vehicular',
+  },
+  {
+    titulo: 'Atender una puerta sin tener a alguien ahí todo el día.',
+    texto: 'Con un intercomunicador IP, el operador ve, habla y abre desde su puesto.',
+    href: '/intercomunicadores-ip-acceso/',
+    enlace: 'Intercomunicadores IP para control de acceso',
+  },
+  {
+    titulo: 'Dar y quitar permisos sin cambiar llaves.',
+    texto: 'Un contratista que termina su trabajo deja de entrar con un cambio en el sistema, no con una cerradura nueva.',
+  },
+  {
+    titulo: 'Responder en el momento ante un ingreso no autorizado.',
+    texto: 'El sistema dispara un mensaje por audio en el punto exacto donde está pasando.',
+    href: '/integracion-control-accesos-audio-ip/',
+    enlace: 'Integración de control de accesos y audio IP',
+  },
+  {
+    titulo: 'Ordenar un sistema que creció por partes.',
+    texto: 'Relevamos lo que hay instalado, aprovechamos lo que sirve y lo integramos en un solo sistema.',
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Qué tipo de credenciales se pueden usar?',
+    a: 'Tarjetas o llaveros, biometría, el celular o la patente del vehículo, entre otras. Trabajamos con la tecnología que mejor se adapte a cada acceso, y se pueden combinar según el nivel de seguridad que necesita cada uno.',
+  },
+  {
+    q: '¿Se integra con las cámaras que ya tengo?',
+    a: 'Sí. El control de acceso trabaja sobre la misma red que la videovigilancia, y cada ingreso puede quedar asociado a la imagen de la cámara de ese punto. Antes de proponer nada relevamos lo que tenés instalado.',
+  },
+  {
+    q: '¿Puedo dar permisos distintos según la persona y el horario?',
+    a: 'Sí. Cada persona o grupo tiene sus zonas y sus franjas horarias. Los permisos se cambian desde el sistema, sin tocar cerraduras ni repartir llaves.',
+  },
+  {
+    q: '¿Sirve para controlar el ingreso de vehículos?',
+    a: 'Sí. Con lectura de patentes, la barrera se abre sola para los vehículos habilitados y cada ingreso queda registrado con su hora.',
+  },
+  {
+    q: '¿Qué pasa si se corta la luz o la conexión?',
+    a: 'El sistema se diseña para que los accesos sigan funcionando y registrando. Cómo se resuelve depende de cada instalación, y lo definimos en el relevamiento.',
+  },
+  {
+    q: '¿Por dónde se empieza?',
+    a: 'Por un relevamiento. Vemos los accesos, los sectores, cómo circula la gente y los vehículos, y qué tenés instalado hoy. Desde ahí definimos el sistema.',
+  },
+];
+
+const DESCRIPCION =
+  'Control de acceso de personas y vehículos para empresas, edificios e industrias. Credenciales, intercomunicadores IP y lectura de patentes, integrados con videovigilancia y audio IP.';
+
+// ============================================================================
+// Datos estructurados: el código invisible que lee Google para entender de qué
+// trata la página. Las dos salen del mismo contenido que se ve arriba, así no
+// pueden quedar desincronizadas.
+// ============================================================================
+
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+
+const serviceLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Control de accesos',
+  serviceType: 'Control de acceso de personas y vehículos',
+  description: DESCRIPCION,
+  url: 'https://buinet.com.ar/control-de-accesos/',
+  provider: { '@type': 'Organization', name: 'Building Networks S.A.', url: 'https://buinet.com.ar/' },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Córdoba, Argentina' },
+    { '@type': 'Country', name: 'Argentina' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Qué incluye',
+    itemListElement: incluye.map(([t]) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: t.replace(/\.$/, '') },
+    })),
+  },
+});
 ---
-<ServiceLayout slug={s.slug} title={s.titulo} resumen={s.resumen} icono={s.icono}>
-  <h2>Gestión inteligente de accesos</h2>
-  <p>
-    Diseñamos sistemas inteligentes de control de acceso que aseguran la gestión
-    eficiente de autorizaciones y resguardan tus instalaciones con tecnología moderna
-    y confiable.
-  </p>
-  <h2>Qué incluye</h2>
-  <ul>
-    <li>Control de accesos por credenciales, biometría o dispositivos móviles.</li>
-    <li>Definición de perfiles, horarios y permisos por zona.</li>
-    <li>Registro y trazabilidad de ingresos y egresos.</li>
-    <li>Integración con videovigilancia y audio IP en un mismo sistema.</li>
-    <li>Administración centralizada con CamScope.</li>
-  </ul>
-</ServiceLayout>
+<BaseLayout
+  title="Control de accesos para empresas, edificios e industrias en Córdoba"
+  description={DESCRIPCION}
+  canonical="/control-de-accesos/"
+  {/* El título aprobado ya mide 68 caracteres. Con el sufijo de marca se iba
+      a 88 y Google corta cerca de 60, así que acá no se agrega. og:title sí
+      lleva la marca, que es donde importa al compartir el enlace. */}
+  brandSuffix={false}
+>
+  <script type="application/ld+json" is:inline set:html={serviceLd} slot="head" />
+  <script type="application/ld+json" is:inline set:html={faqLd} slot="head" />
+
+  <ServiceHero
+    icono="lock"
+    slug="control-de-accesos"
+    titulo="Control de accesos para empresas, edificios e industrias"
+    lead="Quién entra, por dónde y cuándo, en un solo sistema. Diseñamos, instalamos y mantenemos control de acceso para personas y vehículos, integrado con la videovigilancia y el audio IP de tu instalación."
+    imagen={HERO}
+  >
+    <a class="btn btn--white" href="#contacto">Contactar un asesor comercial</a>
+  </ServiceHero>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="section">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>Qué incluye</h2></div>
+      <ul class="ca-incluye">
+        {incluye.map(([t, d]) => (
+          <li>
+            <Icon name="check" size={22} />
+            <span><strong>{t}</strong> {d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- UN SISTEMA, NO TRES -->
+  <section class="section section--surface">
+    <div class="container measure mx-auto">
+      <h2>Un sistema, no tres</h2>
+      <p class="lead">
+        El control de acceso rinde de verdad cuando no trabaja solo. Si un ingreso queda
+        registrado junto con la imagen de la cámara y la respuesta del sistema, cada hecho se
+        puede reconstruir completo. Y si alguien intenta entrar fuera de horario, el sistema puede
+        activar un mensaje por audio en ese mismo punto, en el momento.
+      </p>
+      <p>
+        Así trabajamos el control de acceso, sobre la misma red que la videovigilancia y el audio
+        IP. Lo explicamos en detalle en
+        <a href={withBase('/integracion-control-accesos-audio-ip/')}>integración de control de accesos y audio IP</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- PARA QUÉ EMPRESAS Y EDIFICIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>Para qué empresas y edificios</h2></div>
+      <div class="grid grid--3" style="margin-top:2.5rem">
+        {paraQuien.map((c) => (
+          c.href
+            ? <a class="card card--link ca-card" href={withBase(c.href)}>
+                <h3>{c.titulo}</h3>
+                <p>{c.texto}</p>
+                <span class="ca-more">{c.enlace} <Icon name="arrow" size={16} /></span>
+              </a>
+            : <div class="card ca-card">
+                <h3>{c.titulo}</h3>
+                <p>{c.texto}</p>
+              </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- POR NECESIDAD -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>Por necesidad</h2></div>
+      <div class="grid grid--3" style="margin-top:2.5rem">
+        {porNecesidad.map((c) => (
+          c.href
+            ? <a class="card card--link ca-card" href={withBase(c.href)}>
+                <h3>{c.titulo}</h3>
+                <p>{c.texto}</p>
+                <span class="ca-more">{c.enlace} <Icon name="arrow" size={16} /></span>
+              </a>
+            : <div class="card ca-card">
+                <h3>{c.titulo}</h3>
+                <p>{c.texto}</p>
+              </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EL CASO CAPITALINAS -->
+  <section class="section">
+    <div class="container measure mx-auto">
+      <h2>El caso Capitalinas</h2>
+      <p class="lead">
+        En el Distrito Capitalinas, el complejo corporativo de referencia de Córdoba, diseñamos,
+        instalamos y mantenemos el control de acceso de todo el complejo: 88 controladores y 264
+        accesos controlados, integrados con la videovigilancia y el audio IP y administrados desde
+        CamScope. Lleva más de quince años en operación continua.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQS -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="center" id="faq"><h2>Preguntas frecuentes</h2></div>
+      <div class="ca-faq">
+        {faqs.map((f) => (
+          <details class="ca-faq__item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO. El botón del encabezado baja hasta acá. -->
+  <section class="section" id="contacto">
+    <div class="container ca-cta">
+      <div>
+        <h2>Contanos qué accesos tenés que controlar</h2>
+        <p class="lead">Te respondemos con una propuesta para tu caso.</p>
+        <p class="ca-dato"><Icon name="arrow" size={18} /> <a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+        <p class="ca-dato"><Icon name="arrow" size={18} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div class="card">
+        <ContactForm targetId="hubspot-form-accesos" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* QUÉ INCLUYE: dos columnas de ítems con tilde, una sola en pantallas
+     angostas. Mismo tratamiento que las listas del resto del sitio. */
+  .ca-incluye { list-style: none; padding: 0; margin: 2.2rem auto 0; max-width: 980px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem 2.2rem; }
+  .ca-incluye li { display: flex; gap: 0.7rem; align-items: flex-start; color: var(--fg); line-height: 1.55; }
+  .ca-incluye strong { color: var(--heading); font-weight: 600; }
+  /* :global() en el svg: lo dibuja el componente Icon y lleva otro hash de
+     scope, así que sin esto la regla no lo alcanza. */
+  .ca-incluye :global(svg) { color: var(--teal); flex: none; margin-top: 4px; }
+
+  /* CARDS: texto alineado a la izquierda y el enlace al pie, para que quede a
+     la misma altura en las tres de cada fila aunque el texto mida distinto. */
+  .ca-card { text-align: left; align-items: stretch; }
+  .ca-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .ca-card p { margin-bottom: 0.9rem; }
+  .ca-more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; color: var(--teal); font-weight: 500; font-size: 0.9rem; }
+  .ca-card:hover .ca-more { gap: 0.6rem; }
+  .ca-more :global(svg) { flex: none; }
+
+  /* FAQ */
+  .ca-faq { max-width: 820px; margin: 2.2rem auto 0; }
+  .ca-faq__item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
+  .ca-faq__item summary { cursor: pointer; font-weight: 600; color: var(--heading); font-size: 1.02rem; }
+  .ca-faq__item p { margin: 0.8rem 0 0; color: var(--fg); }
+
+  /* CONTACTO */
+  .ca-cta { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  .ca-dato { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; }
+  .ca-dato :global(svg) { color: var(--teal); flex: none; }
+
+  @media (max-width: 860px) {
+    .ca-incluye { grid-template-columns: 1fr; }
+    .ca-cta { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
