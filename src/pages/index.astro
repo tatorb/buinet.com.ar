@@ -17,12 +17,12 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
 ---
 <BaseLayout>
   <!-- HERO · SLIDER -->
-  <!-- Dos slides. El primero es el hero histórico de la home; el segundo es la
-       noticia del caso publicado por AXIS. Sin librerías: CSS + un script corto.
+  <!-- Tres slides. El primero es el hero histórico de la home; los otros dos son
+       noticias, con el mismo molde. Sin librerías: CSS + un script corto.
        Respeta prefers-reduced-motion, se pausa al pasar el mouse o al tabular
        dentro, y es navegable con teclado. -->
   <section class="hero-slider" aria-roledescription="carrusel" aria-label="Destacados">
-    <div class="slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 2">
+    <div class="slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
       <section class="hero">
       <div class="container hero__inner">
         <!-- El ícono de red, ahora animado. El componente dibuja el mismo
@@ -49,9 +49,9 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
       </section>
     </div>
 
-    <div class="slide slide--axis" data-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 2">
-      <div class="container slide--axis__inner">
-        <div class="slide--axis__text">
+    <div class="slide slide--noticia" data-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+      <div class="container slide--noticia__inner">
+        <div class="slide--noticia__text">
           <p class="pill">Noticia</p>
           <h2>AXIS publica el despliegue realizado por Building Networks en el Distrito Capitalinas</h2>
           <p class="lead">
@@ -62,12 +62,38 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
             Ver el caso <Icon name="arrow" size={16} />
           </a>
         </div>
-        <div class="slide--axis__img">
+        <div class="slide--noticia__img">
           <img
             src="/img/axis-articulo-capitalinas.png"
             alt="Historia de cliente de Distrito Capitalinas publicada en el sitio de AXIS"
             width="1262"
             height="757"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="slide slide--noticia" data-slide role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+      <div class="container slide--noticia__inner">
+        <div class="slide--noticia__text">
+          <p class="pill">Noticia</p>
+          <h2>Datacenter Capitalinas cierra 2026 con más capacidad y más redundancia</h2>
+          <p class="lead">
+            Ampliamos energía, refrigeración, redes y espacio del datacenter en Córdoba. Más
+            capacidad para colocation y bare metal en alta disponibilidad.
+          </p>
+          <a class="btn btn--solid" href="https://capitalinasdc.com/blog/ampliacion-datacenter-2026">
+            Leer la nota <Icon name="arrow" size={16} />
+          </a>
+        </div>
+        <div class="slide--noticia__img">
+          <img
+            src="/img/ampliacion-datacenter-2026.jpg"
+            alt="Técnico tendiendo cable de red por la bandeja del cielorraso de una oficina"
+            width="1600"
+            height="900"
             loading="lazy"
             decoding="async"
           />
@@ -85,6 +111,7 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
     <div class="hero-slider__dots" role="tablist" aria-label="Elegir diapositiva">
       <button type="button" class="dot is-active" data-dot aria-label="Diapositiva 1" aria-selected="true" role="tab"></button>
       <button type="button" class="dot" data-dot aria-label="Diapositiva 2" aria-selected="false" role="tab"></button>
+      <button type="button" class="dot" data-dot aria-label="Diapositiva 3" aria-selected="false" role="tab"></button>
     </div>
   </section>
 
@@ -328,13 +355,13 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
   .hero-slider > [data-slide] { grid-area: 1 / 1; display: grid; align-content: center; }
   .hero-slider > [data-slide]:not(.is-active) { visibility: hidden; }
   .hero-slider > [data-slide] > * { width: 100%; }
-  .slide--axis { background: linear-gradient(180deg, #eaf4f7, #f7fbfc); }
-  .slide--axis__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding-block: clamp(2rem, 5vw, 3.4rem); }
-  .slide--axis h2 { color: var(--heading); margin-bottom: 0.9rem; font-size: clamp(1.45rem, 2.6vw, 2.05rem); }
-  .slide--axis .lead { max-width: 32rem; }
-  .slide--axis .pill { display: inline-block; background: var(--teal); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 999px; margin: 0 0 1rem; }
-  .slide--axis .btn { margin-top: 1.3rem; display: inline-flex; align-items: center; gap: 0.45rem; }
-  .slide--axis__img img { width: 100%; height: auto; display: block; }
+  .slide--noticia { background: linear-gradient(180deg, #eaf4f7, #f7fbfc); }
+  .slide--noticia__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding-block: clamp(2rem, 5vw, 3.4rem); }
+  .slide--noticia h2 { color: var(--heading); margin-bottom: 0.9rem; font-size: clamp(1.45rem, 2.6vw, 2.05rem); }
+  .slide--noticia .lead { max-width: 32rem; }
+  .slide--noticia .pill { display: inline-block; background: var(--teal); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 999px; margin: 0 0 1rem; }
+  .slide--noticia .btn { margin-top: 1.3rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+  .slide--noticia__img img { width: 100%; height: auto; display: block; }
   .hero-slider > [data-slide] { padding-bottom: 2.2rem; }
   /* Medio círculo asomando contra cada lateral: 30px de ancho por 60 de alto,
      con la mitad redondeada hacia adentro. */
@@ -479,7 +506,7 @@ const fmt = (d: Date) => d.toLocaleDateString('es-AR', { year: 'numeric', month:
   .cta .btn { margin-top: 1.5rem; }
 
   @media (max-width: 900px) {
-    .hero__inner, .partners, .unidad, .industrias, .slide--axis__inner { grid-template-columns: 1fr; }
+    .hero__inner, .partners, .unidad, .industrias, .slide--noticia__inner { grid-template-columns: 1fr; }
     .hero__graphic { order: -1; }
     .partners__head { order: -1; }
     .industrias__head { position: static; }
