@@ -21,7 +21,7 @@ Buscamos acompañar el crecimiento de quienes ya trabajan con nosotros y sumar n
 
 Ampliamos el Datacenter Capitalinas, el datacenter que operamos. Sumamos potencia con nuevas unidades UPS, un grupo electrógeno adicional y nuevos tableros de transferencia. Además, ampliamos la capacidad y la redundancia de la refrigeración, sumamos una sala exclusiva y ampliamos la sala general. Hicimos todo el trabajo sin interrumpir el servicio de los clientes alojados.
 
-Con esta ampliación podemos recibir más empresas que necesitan sacar sus servidores de la oficina o que prefieren alquilar un servidor físico dedicado antes que comprarlo. El detalle técnico está en la nota del Datacenter Capitalinas.
+Con esta ampliación podemos recibir más empresas que necesitan sacar sus servidores de la oficina o que prefieren alquilar un servidor físico dedicado antes que comprarlo. El detalle técnico está en la [nota del Datacenter Capitalinas](https://capitalinasdc.com/blog/ampliacion-datacenter-2026).
 
 ### Instalaciones
 
