@@ -1,57 +1,281 @@
 ---
-import ServiceLayout from '../layouts/ServiceLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import { site } from '../site.config';
+import { withBase } from '../utils/url';
 import { servicios } from '../data/servicios';
-import CapitalinasBanner from '../components/CapitalinasBanner.astro';
-const s = servicios.find((x) => x.slug === 'data-center')!;
+
+const HERO = servicios.find((s) => s.slug === 'data-center')?.hero;
+
+// Los enlaces a capitalinasdc.com abren en la misma pestaña, por decisión del
+// cliente: el objetivo de la página es pasar la visita a ese sitio, no
+// abrirlo al costado.
+const DC = 'https://capitalinasdc.com/';
+const COLOCATION = 'https://capitalinasdc.com/soluciones/colocation';
+const BARE_METAL = 'https://capitalinasdc.com/soluciones/bare-metal';
+const AGENDA = 'https://capitalinasdc.com/agenda';
+
+// ============================================================================
+// Contenido. Todo el texto viene aprobado por el cliente y va tal cual.
+// ============================================================================
+
+const formas = [
+  {
+    pregunta: '¿Ya tenés tus servidores?',
+    titulo: 'Housing y colocation.',
+    texto: 'Traés tus equipos y los alojamos en un rack con energía, clima, conectividad y seguridad. Desde una unidad en un rack compartido hasta una sala privada.',
+    href: COLOCATION,
+    boton: 'Housing de servidores en Córdoba',
+  },
+  {
+    pregunta: '¿No tenés equipos?',
+    titulo: 'Servidores dedicados bare metal.',
+    texto: 'Te alquilamos un servidor físico solo para vos, alojado y operado en el datacenter, sin invertir en hardware.',
+    href: BARE_METAL,
+    boton: 'Alquiler de servidores dedicados',
+  },
+];
+
+const infraestructura = [
+  { icono: 'bolt', titulo: 'Energía redundante.', texto: 'Doble circuito estabilizado 2N, con dos UPS y dos grupos electrógenos.' },
+  { icono: 'thermometer', titulo: 'Clima controlado.', texto: 'Sala a 23 °C con humedad controlada y doble sistema de aire redundante, las 24 horas.' },
+  { icono: 'network', titulo: 'Conectividad con varios proveedores.', texto: 'Enlaces de internet redundantes con SLA del 99,5%, sobre un sistema autónomo propio.' },
+  { icono: 'shield', titulo: 'Seguridad física.', texto: 'Control de acceso sin contacto, CCTV con monitoreo 24/7 y extinción de incendios por gas FM-200.' },
+  { icono: 'server', titulo: 'Manos remotas.', texto: 'Si hay que tocar, reiniciar o cambiar algo y no podés venir, lo hacemos nosotros.' },
+  { icono: 'database', titulo: 'Tus datos en Argentina.', texto: 'Los equipos quedan físicamente en Córdoba.' },
+];
+
+const porQue = [
+  {
+    titulo: 'El mismo equipo que diseña redes.',
+    texto: 'Building Networks proyecta, instala y mantiene infraestructura de red para empresas e industrias. Esa experiencia es la que opera el datacenter todos los días, y la que permite integrar tus servidores con tu red, tu oficina y tus sedes.',
+  },
+  {
+    titulo: 'Quince años en operación continua.',
+    texto: 'El datacenter funciona hace más de una década con el mismo equipo detrás. Cuando llamás, hablás con quien conoce tu infraestructura.',
+  },
+  {
+    titulo: 'A metros del Distrito Capitalinas.',
+    texto: 'El datacenter funciona dentro del complejo corporativo de referencia de Córdoba. Si tu empresa está en el complejo, tus servidores pueden quedar conectados por fibra a metros de tu oficina.',
+    href: '/presentacion-de-caso-de-exito-distrito-capitalinas/',
+    enlace: 'Caso Distrito Capitalinas',
+  },
+];
+
+const seguirLeyendo = [
+  { titulo: 'Qué es el Datacenter Capitalinas', href: '/que-es-un-data-center-capitalinas/' },
+  { titulo: 'Cuándo contratar un datacenter', href: '/cuando-contratar-un-datacenter/' },
+  { titulo: 'Ventajas de los centros de datos on premise frente a la nube', href: '/ventajas-de-los-centros-de-datos-on-premise-vs-cloud/' },
+  { titulo: 'Los data centers en la era del edge computing', href: '/los-data-centers-en-la-era-del-edge-computing/' },
+];
+
+const faqs = [
+  {
+    q: '¿Qué es el Datacenter Capitalinas?',
+    a: 'Es el datacenter que Building Networks opera en Córdoba hace más de quince años. Aloja servidores y equipos de red de empresas que necesitan energía redundante, conectividad con varios proveedores y soporte técnico local.',
+  },
+  {
+    q: '¿Qué diferencia hay entre housing y un servidor dedicado?',
+    a: 'En el housing los servidores son tuyos y los alojamos en el datacenter. Con un servidor dedicado, el equipo es nuestro y te lo alquilamos, solo para vos.',
+  },
+  {
+    q: '¿Dónde está el datacenter?',
+    a: 'En Humberto Primo 670, en el Edificio Fragueiro del Distrito Capitalinas, en Córdoba.',
+  },
+  {
+    q: '¿Puedo conocerlo antes de decidir?',
+    a: 'Sí. Coordinamos una visita técnica para que veas dónde van a estar tus equipos.',
+    href: AGENDA,
+    enlace: 'Agendá una visita',
+  },
+];
+
+const DESCRIPCION =
+  'Datacenter Capitalinas es la unidad de negocio de Building Networks para alojar la infraestructura crítica de empresas en Córdoba. Housing de servidores y servidores dedicados.';
+
+// Solo FAQPage. Por decisión del cliente NO se declara un bloque Service para
+// housing ni bare metal: esos servicios ya los declara capitalinasdc.com y
+// dos sitios declarando lo mismo compiten entre sí en los resultados.
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
 ---
-<ServiceLayout slug={s.slug} title={s.titulo} resumen={s.resumen} icono={s.icono}>
-  <h2>Infraestructura diseñada para funcionar siempre</h2>
-  <p>
-    Optimizamos la infraestructura tecnológica de tu empresa con sistemas eficientes y
-    procesos robustos, diseñados para garantizar fluidez, seguridad y alto rendimiento
-    en cada operación.
-  </p>
+<BaseLayout
+  title="Datacenter Capitalinas, el datacenter de Building Networks en Córdoba"
+  description={DESCRIPCION}
+  canonical="/data-center/"
+  {/* El título aprobado ya mide 69 caracteres. Con el sufijo de marca se iba
+      a 89 y Google corta cerca de 60, así que acá no se agrega. og:title sí
+      lleva la marca, que es donde importa al compartir el enlace. */}
+  brandSuffix={false}
+>
+  <script type="application/ld+json" is:inline set:html={faqLd} slot="head" />
 
-  <aside class="dc-cap-destacado">
-    <p>
-      El alojamiento de infraestructura crítica se presta a través de
-      <a href="https://capitalinasdc.com/" target="_blank" rel="noopener">Datacenter Capitalinas</a>,
-      nuestro datacenter en Córdoba. Conocé las modalidades de
-      <a href="https://capitalinasdc.com/soluciones/colocation" target="_blank" rel="noopener">Co-Locación</a>
-      y <a href="https://capitalinasdc.com/soluciones/bare-metal" target="_blank" rel="noopener">Bare Metal</a>.
-    </p>
-  </aside>
+  <ServiceHero
+    icono="server"
+    slug="data-center"
+    titulo="Datacenter Capitalinas, nuestro datacenter en Córdoba"
+    lead="Hace más de quince años operamos nuestro propio datacenter en Córdoba. Ahí alojamos los servidores de empresas que necesitan que su operación funcione todo el tiempo, con energía redundante, conectividad con varios proveedores y un equipo técnico que conoce cada equipo."
+    imagen={HERO}
+  >
+    <div class="dc-hero-botones">
+      <a class="btn btn--white" href={DC}>Conocé el Datacenter Capitalinas</a>
+      <a class="btn btn--ghost-light" href="#contacto">Contactar un asesor comercial</a>
+    </div>
+  </ServiceHero>
 
-  <h2>Datacenter Capitalinas</h2>
-  <p>
-    Nuestra unidad de negocio <strong>Datacenter Capitalinas</strong> ofrece
-    infraestructura robusta y servicios avanzados de almacenamiento, conectividad y
-    seguridad digital, pensados para operaciones críticas con máxima eficiencia,
-    escalabilidad y soporte especializado.
-  </p>
-  <ul>
-    <li>Alojamiento / Housing en entorno controlado.</li>
-    <li>Temperatura y ambiente monitorizados de forma continua.</li>
-    <li>Seguridad física y digital.</li>
-    <li>Energía ininterrumpida y alta disponibilidad.</li>
-  </ul>
-  <p>
-    Si ya tenés tus equipos, mirá el
-    <a href="https://capitalinasdc.com/soluciones/colocation" target="_blank" rel="noopener">housing de servidores en Córdoba</a>.
-    Si todavía no, el
-    <a href="https://capitalinasdc.com/soluciones/bare-metal" target="_blank" rel="noopener">alquiler de servidores dedicados</a>.
-  </p>
+  <!-- DOS FORMAS DE USAR EL DATACENTER -->
+  <section class="section">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>Dos formas de usar el datacenter</h2></div>
+      <div class="dc-formas">
+        {formas.map((f) => (
+          <div class="card dc-forma">
+            <p class="dc-forma__pregunta">{f.pregunta}</p>
+            <h3>{f.titulo}</h3>
+            <p>{f.texto}</p>
+            <a class="btn btn--solid dc-forma__btn" href={f.href}>{f.boton}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <CapitalinasBanner />
+  <!-- LA INFRAESTRUCTURA -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>La infraestructura</h2></div>
+      <div class="grid grid--3" style="margin-top:2.5rem">
+        {infraestructura.map((i) => (
+          <div class="card dc-infra">
+            <span class="card__icon"><Icon name={i.icono} size={34} /></span>
+            <h3>{i.titulo}</h3>
+            <p>{i.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <style>
-    .dc-cap-destacado {
-      border-left: 3px solid var(--teal, #0a7d74);
-      background: rgba(10, 125, 116, 0.06);
-      padding: 1rem 1.25rem;
-      border-radius: 6px;
-      margin: 1.25rem 0 1.75rem;
-    }
-    .dc-cap-destacado p { margin: 0; }
-  </style>
-</ServiceLayout>
+  <!-- POR QUÉ UN DATACENTER OPERADO POR UN INTEGRADOR -->
+  <section class="section">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>Por qué un datacenter operado por un integrador</h2></div>
+      <div class="grid grid--3" style="margin-top:2.5rem">
+        {porQue.map((c) => (
+          c.href
+            ? <a class="card card--link dc-card" href={withBase(c.href)}>
+                <h3>{c.titulo}</h3>
+                <p>{c.texto}</p>
+                <span class="dc-more">{c.enlace} <Icon name="arrow" size={16} /></span>
+              </a>
+            : <div class="card dc-card">
+                <h3>{c.titulo}</h3>
+                <p>{c.texto}</p>
+              </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA SEGUIR LEYENDO -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="center measure mx-auto"><h2>Para seguir leyendo</h2></div>
+      <ul class="dc-leer">
+        {seguirLeyendo.map((n) => (
+          <li><a href={withBase(n.href)}>{n.titulo} <Icon name="arrow" size={16} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQS -->
+  <section class="section">
+    <div class="container">
+      <div class="center" id="faq"><h2>Preguntas frecuentes</h2></div>
+      <div class="dc-faq">
+        {faqs.map((f) => (
+          <details class="dc-faq__item">
+            <summary>{f.q}</summary>
+            <p>
+              {f.a}
+              {f.href && <> <a href={f.href}>{f.enlace}</a>.</>}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO. El botón secundario del encabezado baja hasta acá. -->
+  <section class="section section--surface" id="contacto">
+    <div class="container dc-cta">
+      <div>
+        <h2>Contanos qué servidores tenés hoy</h2>
+        <p class="lead">Te respondemos con una propuesta para tu caso.</p>
+        <p class="dc-dato"><Icon name="arrow" size={18} /> <a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+        <p class="dc-dato"><Icon name="arrow" size={18} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div class="card">
+        <ContactForm targetId="hubspot-form-datacenter" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Los dos botones del encabezado, uno al lado del otro. */
+  .dc-hero-botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.4rem; }
+
+  /* DOS FORMAS: dos tarjetas lado a lado, con el botón al pie para que las dos
+     terminen a la misma altura aunque el texto mida distinto. */
+  .dc-formas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 2.5rem; max-width: 900px; margin-inline: auto; }
+  .dc-forma { text-align: left; align-items: stretch; }
+  .dc-forma__pregunta { color: var(--teal); font-weight: 600; margin-bottom: 0.5rem; }
+  .dc-forma h3 { font-size: 1.08rem; margin-bottom: 0.5rem; }
+  .dc-forma__btn { margin-top: auto; align-self: flex-start; }
+
+  /* INFRAESTRUCTURA y POR QUÉ: texto a la izquierda y enlace al pie. */
+  .dc-infra { text-align: left; align-items: flex-start; }
+  .dc-infra h3 { font-size: 1.02rem; margin-bottom: 0.4rem; }
+  .dc-card { text-align: left; align-items: stretch; }
+  .dc-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .dc-card p { margin-bottom: 0.9rem; }
+  .dc-more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; color: var(--teal); font-weight: 500; font-size: 0.9rem; }
+  .dc-card:hover .dc-more { gap: 0.6rem; }
+  /* :global() en el svg: lo dibuja el componente Icon y lleva otro hash de
+     scope, así que sin esto la regla no lo alcanza. */
+  .dc-more :global(svg) { flex: none; }
+
+  /* PARA SEGUIR LEYENDO */
+  .dc-leer { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 760px; display: grid; gap: 0.2rem; }
+  .dc-leer li { border-bottom: 1px solid var(--border); }
+  .dc-leer a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0.2rem; font-weight: 500; color: var(--heading); }
+  .dc-leer a:hover { color: var(--teal); text-decoration: none; }
+  .dc-leer :global(svg) { flex: none; color: var(--teal); }
+
+  /* FAQ */
+  .dc-faq { max-width: 820px; margin: 2.2rem auto 0; }
+  .dc-faq__item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
+  .dc-faq__item summary { cursor: pointer; font-weight: 600; color: var(--heading); font-size: 1.02rem; }
+  .dc-faq__item p { margin: 0.8rem 0 0; color: var(--fg); }
+
+  /* CONTACTO */
+  .dc-cta { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  .dc-dato { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; }
+  .dc-dato :global(svg) { color: var(--teal); flex: none; }
+
+  @media (max-width: 860px) {
+    .dc-formas { grid-template-columns: 1fr; }
+    .dc-cta { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
