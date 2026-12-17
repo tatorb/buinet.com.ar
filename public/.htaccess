@@ -25,6 +25,13 @@
   RewriteRule ^shop(/.*)?$  - [G,L,NC]
   RewriteRule ^goods(/.*)?$ - [G,L,NC]
 
+  # 3) Nota despublicada el 17/12/2026: "Cerramos 2026 invirtiendo en
+  #    infraestructura". Estuvo en línea unos minutos y no va en este sitio.
+  #    El deploy por SFTP no borra archivos del server, así que la página y su
+  #    portada siguen ahí: esta regla las da por eliminadas (410).
+  RewriteRule ^cierre-2026-inversiones(/.*)?$ - [G,L,NC]
+  RewriteRule ^img/cierre-2026-inversiones\.webp$ - [G,L,NC]
+
   # ==========================================================================
   #  REDIRECCIONES 301 — ÚNICO LUGAR DEL PROYECTO
   #  Todas las redirecciones del sitio se definen acá y en ningún otro lado.
